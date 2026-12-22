@@ -91,7 +91,7 @@ public class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new Bridge(), "Android");
         setContentView(web);
-        web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+        web.loadUrl("https://mohamed01-da66e.web.app");
     }
 }
 EOF
