@@ -1,0 +1,24 @@
+name: Deploy website to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'firebase.json'
+      - '.firebaserc'
+      - 'firestore.rules'
+      - '.github/workflows/deploy-hosting.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MOHAMED01_DA66E }}
+          projectId: mohamed01-da66e
+          channelId: live
